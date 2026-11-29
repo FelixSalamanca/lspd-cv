@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felix Blackwood — LSPD Application</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== الألوان (ألوان ام تي) - غيّرها من هنا وتتغير الملفات الثلاثة ===== */
+:root{
+  --bg:      #000000;
+  --bg2:     #000000;
+  --card:    rgba(255,255,255,.02);   /* bg-white/[0.02] */
+  --accent:  #ff5500;                 /* برتقالي ام تي */
+  --accent2: #ff8a3d;                 /* برتقالي فاتح */
+  --text:    #ffffff;
+  --muted:   #9ca3af;
+  --border:  rgba(255,255,255,.1);    /* border-white/10 */
+  --glow:    rgba(255,85,0,.3);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:
+    radial-gradient(circle at 20% 30%, #1f0d03 0%, transparent 55%),
+    linear-gradient(160deg,var(--bg),var(--bg2));
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ===== الصفحة الرئيسية ===== */
+.hero{
+  min-height:100vh;padding:8vh 6vw;
+  display:flex;flex-direction:column;justify-content:center;
+  direction:ltr;
+}
+.eyebrow{
+  display:flex;align-items:center;gap:14px;
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:6px;
+  color:var(--accent);font-size:14px;margin-bottom:18px;
+}
+.eyebrow::before{content:'';width:60px;height:2px;background:var(--accent)}
+.name{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:clamp(64px,11vw,150px);line-height:.92;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff 30%,var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.role{
+  font-family:'Barlow Condensed',sans-serif;font-size:22px;letter-spacing:6px;
+  color:var(--accent);margin-top:26px;text-transform:uppercase;
+}
+.applying{color:var(--muted);margin-top:10px}
+.applying b{color:var(--text)}
+.open-btn{
+  margin-top:34px;align-self:flex-start;cursor:pointer;
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:3px;font-size:15px;
+  background:transparent;color:var(--text);
+  border:1px solid var(--accent);padding:14px 26px;
+  display:flex;align-items:center;gap:12px;transition:.25s;
+}
+.open-btn i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.open-btn:hover{background:var(--accent);color:#000;box-shadow:0 0 15px var(--glow)}
+.open-btn:hover i{background:#000}
+
+/* ===== لوحة السيرة الذاتية (تنزلق من اليمين) ===== */
+.cv{
+  position:fixed;top:0;right:0;height:100%;width:min(62vw,880px);
+  background:rgba(0,0,0,.8);            /* bg-black/80 */
+  backdrop-filter:blur(24px);           /* backdrop-blur-xl */
+  border-left:3px solid var(--accent);
+  padding:28px 36px 60px;overflow-y:auto;
+  transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  z-index:10;
+}
+.cv.open{transform:none}
+@media(max-width:800px){.cv{width:100vw;padding:20px}}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px;direction:ltr}
+.lang{display:flex;border:1px solid var(--border)}
+.lang button{
+  font-family:inherit;font-size:13px;cursor:pointer;border:0;
+  padding:9px 16px;background:transparent;color:var(--text);
+}
+.lang button.on{background:var(--accent);color:#000;font-weight:700}
+.close{
+  width:42px;height:42px;cursor:pointer;font-size:20px;
+  background:transparent;color:var(--accent);border:1px solid var(--accent);
+}
+
+.cv-head{display:flex;align-items:center;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:26px}
+.logo{
+  width:84px;height:84px;border-radius:50%;border:2px solid var(--accent);
+  display:grid;place-items:center;overflow:hidden;flex:none;
+  color:var(--accent);font-weight:800;font-size:17px;background:#000;
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;
+}
+.logo img{width:100%;height:100%;object-fit:cover}
+.cv-head h1{font-size:38px;font-weight:800}
+.cv-head small{color:var(--accent)}
+
+.sec-title{
+  display:flex;align-items:center;gap:12px;
+  color:var(--muted);font-size:15px;margin:30px 0 14px;
+  padding-top:12px;border-top:1px solid var(--border);
+}
+.sec-title b{color:var(--accent);font-family:'Barlow Condensed',sans-serif;font-size:18px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border-inline-start:3px solid var(--accent);padding:12px 16px}
+.item small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.item span{font-weight:600}
+
+.summary{line-height:2;color:#d1d5db}
+
+.exp{background:var(--card);border-inline-start:3px solid var(--accent);padding:16px 20px}
+.exp+.exp{margin-top:12px}
+.exp h3{font-size:19px}
+.exp small{color:var(--accent);font-size:12px;display:block;margin-top:2px}
+.exp p{color:var(--muted);margin-top:6px;line-height:1.8}
+
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:800px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--card);border:1px solid var(--border);padding:14px 18px}
+.skill h4{display:flex;gap:10px;align-items:baseline}
+.skill h4 b{color:var(--accent);font-family:'Barlow Condensed',sans-serif}
+.skill p{color:var(--muted);font-size:13px;margin-top:4px}
+
+.list{list-style:none;display:grid;gap:10px}
+.list li{background:var(--card);border-inline-start:3px solid var(--accent);padding:10px 16px}
+</style>
+</head>
+<body>
+
+<!-- ===== الصفحة الرئيسية ===== -->
+<section class="hero">
+  <div class="eyebrow">APPLICANT</div>
+  <h1 class="name">Felix<br>Blackwood</h1>
+  <div class="role">Former Military · 20 Years of Service</div>
+  <p class="applying">Applying for <b>Los Santos Police Department — Police Officer</b></p>
+  <button class="open-btn" onclick="toggleCV(true)"><i></i>OPEN CURRICULUM VITAE</button>
+</section>
+
+<!-- ===== السيرة الذاتية ===== -->
+<aside class="cv" id="cv">
+
+  <div class="topbar">
+    <button class="close" onclick="toggleCV(false)">✕</button>
+    <div class="lang">
+      <button id="b-en" onclick="setLang('en')">English</button>
+      <button id="b-ar" class="on" onclick="setLang('ar')">العربية</button>
+    </div>
+  </div>
+
+  <div class="cv-head">
+    <!-- لو عندك لوقو الشرطة احفظه باسم lspd-logo.png بنفس المجلد -->
+    <div class="logo"><img src="lspd-logo.png" alt="" onerror="var p=this.parentNode;this.remove();p.textContent='LSPD'"></div>
+    <div>
+      <h1 data-ar="السيرة الذاتية" data-en="Curriculum Vitae"></h1>
+      <small data-ar="إدارة شرطة لوس سانتوس (LSPD)" data-en="Los Santos Police Department (LSPD)"></small>
+    </div>
+  </div>
+
+  <div class="sec-title"><b>01</b><span data-ar="البيانات الشخصية" data-en="Personal Details"></span></div>
+  <div class="grid">
+    <div class="item"><small data-ar="الاسم الكامل" data-en="Full Name"></small><span data-ar="فيليكس بلاكوود" data-en="Felix Blackwood"></span></div>
+    <div class="item"><small data-ar="العمر" data-en="Age"></small><span data-ar="٣٩ عاماً" data-en="39 years"></span></div>
+    <div class="item"><small data-ar="بلد المنشأ" data-en="Origin"></small><span data-ar="البحرين" data-en="Bahrain"></span></div>
+    <div class="item"><small data-ar="الخدمة السابقة" data-en="Previous Service"></small><span data-ar="القوات المسلحة — ٢٠ عاماً" data-en="Armed Forces — 20 years"></span></div>
+    <div class="item"><small data-ar="آخر رتبة" data-en="Last Rank"></small><span data-ar="نقيب" data-en="Captain"></span></div>
+    <div class="item"><small data-ar="الوظيفة المطلوبة" data-en="Position Applied"></small><span data-ar="ضابط شرطة — LSPD" data-en="Police Officer — LSPD"></span></div>
+  </div>
+
+  <div class="sec-title"><b>02</b><span data-ar="الملف المهني" data-en="Professional Profile"></span></div>
+  <p class="summary"
+     data-ar="ضابط عسكري سابق بخبرة ٢٠ عاماً في الخدمة، تدرّج خلالها في رتب مختلفة وخدم في عدة مدن. يجمع بين الانضباط العسكري والقيادة الميدانية وخبرة تقنية في البرمجة وتقنية المعلومات، إضافة إلى خبرة في الطيران تدعم عمليات الإسناد الجوي. يتقدم للانضمام إلى LSPD لخدمة المجتمع وفرض القانون بنزاهة والتزام."
+     data-en="Former military officer with 20 years of service, rising through multiple ranks and serving in several cities. Combines military discipline, field leadership and technical expertise in programming and IT, along with aviation experience that supports air-support operations. Applying to the LSPD to serve the community and enforce the law with integrity."></p>
+
+  <div class="sec-title"><b>03</b><span data-ar="الخبرة المهنية" data-en="Professional Experience"></span></div>
+  <div class="exp">
+    <h3 data-ar="جندي ثم عريف" data-en="Private, then Corporal"></h3>
+    <small data-ar="السنوات ١–٥ · بوليتو باي" data-en="Years 1–5 · Paleto Bay"></small>
+    <p data-ar="التدريب الأساسي والخدمة الميدانية، والتعامل مع الإجراءات الأمنية والانضباط اليومي." data-en="Basic training and field service, working with security procedures and daily discipline."></p>
+  </div>
+  <div class="exp">
+    <h3 data-ar="رقيب" data-en="Sergeant"></h3>
+    <small data-ar="السنوات ٦–١٠ · ساندي شورز" data-en="Years 6–10 · Sandy Shores"></small>
+    <p data-ar="قيادة فرق ميدانية، وتدريب الأفراد الجدد، وكتابة التقارير وتوثيق الحوادث." data-en="Led field teams, trained new personnel, and handled reporting and incident documentation."></p>
+  </div>
+  <div class="exp">
+    <h3 data-ar="ملازم" data-en="Lieutenant"></h3>
+    <small data-ar="السنوات ١١–١٦ · لوس سانتوس" data-en="Years 11–16 · Los Santos"></small>
+    <p data-ar="إدارة عمليات في بيئة حضرية، والتنسيق مع الجهات الأمنية، والإشراف على أنظمة الاتصال والتقنية." data-en="Managed urban operations, coordinated with security agencies, and oversaw communications and technical systems."></p>
+  </div>
+  <div class="exp">
+    <h3 data-ar="نقيب" data-en="Captain"></h3>
+    <small data-ar="السنوات ١٧–٢٠ · عدة مدن" data-en="Years 17–20 · Multiple Cities"></small>
+    <p data-ar="قيادة وحدات متعددة، والتخطيط للعمليات، وإدارة الإسناد الجوي واتخاذ القرار تحت الضغط." data-en="Commanded multiple units, planned operations, managed air support and made decisions under pressure."></p>
+  </div>
+
+  <div class="sec-title"><b>04</b><span data-ar="المهارات الأساسية" data-en="Core Skills"></span></div>
+  <div class="skills">
+    <div class="skill"><h4><b>01</b><span data-ar="القيادة والانضباط" data-en="Leadership & Discipline"></span></h4><p data-ar="قيادة الفرق وفرض النظام بثبات واحترام." data-en="Leading teams and enforcing order with consistency and respect."></p></div>
+    <div class="skill"><h4><b>02</b><span data-ar="البرمجة وتقنية المعلومات" data-en="Programming & IT"></span></h4><p data-ar="تحليل البيانات وإدارة الأنظمة والأدلة الرقمية." data-en="Data analysis, systems management and digital evidence."></p></div>
+    <div class="skill"><h4><b>03</b><span data-ar="الطيران والإسناد الجوي" data-en="Aviation & Air Support"></span></h4><p data-ar="خبرة في عمليات الطيران ودعم الوحدات من الجو." data-en="Experience in flight operations and supporting units from the air."></p></div>
+    <div class="skill"><h4><b>04</b><span data-ar="خفض التصعيد والتفاوض" data-en="De-escalation & Negotiation"></span></h4><p data-ar="التعامل مع المواقف المتوترة بهدوء وحكمة." data-en="Handling tense situations calmly and wisely."></p></div>
+    <div class="skill"><h4><b>05</b><span data-ar="الأسلحة والإجراءات الأمنية" data-en="Firearms & Security Procedures"></span></h4><p data-ar="تدريب متقدم والتزام صارم بقواعد الاشتباك." data-en="Advanced training and strict adherence to rules of engagement."></p></div>
+    <div class="skill"><h4><b>06</b><span data-ar="كتابة التقارير والتحقيق" data-en="Report Writing & Investigation"></span></h4><p data-ar="خبرة في كتابة التقارير الرسمية بدقة وتوثيق الحوادث وتحليلها." data-en="Experience writing accurate official reports, documenting and analyzing incidents."></p></div>
+  </div>
+
+  <div class="sec-title"><b>05</b><span data-ar="التدريب والشهادات" data-en="Training & Certifications"></span></div>
+  <ul class="list">
+    <li data-ar="دورة القيادة العسكرية المتقدمة" data-en="Advanced Military Leadership Course"></li>
+    <li data-ar="تدريب الطيران وعمليات الطيران" data-en="Flight Training & Aviation Operations"></li>
+    <li data-ar="شهادة في البرمجة وتقنية المعلومات" data-en="Programming & IT Certification"></li>
+    <li data-ar="الإسعافات الأولية والاستجابة للطوارئ" data-en="First Aid & Emergency Response"></li>
+  </ul>
+
+</aside>
+
+<script>
+const cv = document.getElementById('cv');
+
+function toggleCV(open){ cv.classList.toggle('open', open); }
+
+function setLang(l){
+  document.querySelectorAll('[data-ar]').forEach(el => el.textContent = el.dataset[l]);
+  cv.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('b-ar').classList.toggle('on', l === 'ar');
+  document.getElementById('b-en').classList.toggle('on', l === 'en');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleCV(false); });
+
+setLang('ar'); // اللغة الافتراضية
+</script>
+</body>
+</html>
